@@ -93,31 +93,31 @@ The infrastructure was successfully deployed and validated in AWS us-east-1.
 
 #### Terraform Apply Complete
 
-![Terraform Apply Complete](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/01-terraform-apply-complete.PNG)
+![Terraform Apply Complete](./screenshots/01-terraform-apply-complete.PNG)
 
 #### Load Balancer Active
 
-![Load Balancer Active](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/02-load-balancer-active.PNG)
+![Load Balancer Active](./screenshots/02-load-balancer-active.PNG)
 
 #### Target Group Healthy
 
-![Target Group Healthy](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/03-target-group-healthy.PNG)
+![Target Group Healthy](./screenshots/03-target-group-healthy.PNG)
 
 #### Auto Scaling Group
 
-![Auto Scaling Group](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/04-auto-scaling-group.PNG)
+![Auto Scaling Group](./screenshots/04-auto-scaling-group.PNG)
 
 #### Multi-AZ EC2 Instances
 
-![Multi-AZ EC2 Instances](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/05-multi-az-ec2-instances.PNG)
+![Multi-AZ EC2 Instances](./screenshots/05-multi-az-ec2-instances.PNG)
 
 #### VPC Subnets
 
-![VPC Subnets](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/06-vpc-subnets.PNG)
+![VPC Subnets](./screenshots/06-vpc-subnets.PNG)
 
 #### Browser Validation
 
-![Browser Validation](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/07-browser-validation.PNG)
+![Browser Validation](./screenshots/07-browser-validation.PNG)
 
 ## Author
 
