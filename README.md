@@ -8,14 +8,14 @@ Architect – Associate (SAA-C03) architecture principles.
 
 ## What this deploys
 
-| Layer | Resources |
-|---|---|
-| Network | Custom VPC, 2 public + 2 private subnets across 2 AZs, Internet Gateway, single NAT Gateway (cost-toggleable), route tables, VPC Flow Logs to CloudWatch |
-| Edge | Application Load Balancer in public subnets (only internet-facing component) |
-| Compute | Auto Scaling Group of Amazon Linux 2023 instances in **private subnets**, launch template with IMDSv2 enforced |
-| Storage | S3 assets bucket: encrypted (SSE-S3), versioned, all public access blocked |
-| Identity | Least-privilege EC2 instance role: SSM Session Manager + CloudWatch agent + read-only access scoped to the single assets bucket |
-| Observability | CloudWatch log groups, CPU-high alarm, ALB unhealthy-host alarm, optional SNS email notifications |
+| Layer         | Resources                                                                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Network       | Custom VPC, 2 public + 2 private subnets across 2 AZs, Internet Gateway, single NAT Gateway (cost-toggleable), route tables, VPC Flow Logs to CloudWatch |
+| Edge          | Application Load Balancer in public subnets (only internet-facing component)                                                                             |
+| Compute       | Auto Scaling Group of Amazon Linux 2023 instances in **private subnets**, launch template with IMDSv2 enforced                                           |
+| Storage       | S3 assets bucket: encrypted (SSE-S3), versioned, all public access blocked                                                                               |
+| Identity      | Least-privilege EC2 instance role: SSM Session Manager + CloudWatch agent + read-only access scoped to the single assets bucket                          |
+| Observability | CloudWatch log groups, CPU-high alarm, ALB unhealthy-host alarm, optional SNS email notifications                                                        |
 
 ## Security design decisions
 
@@ -66,7 +66,62 @@ Defaults run roughly **$2–3/day** (NAT Gateway ≈ $0.045/hr, ALB ≈ $0.0225/
 isn't needed. Always `terraform destroy` after demos and keep an AWS Budget
 alert configured.
 
+Deployment Validation Evidence
+------------------------------
+
+The infrastructure was successfully deployed and validated in AWS us-east-1.
+
+### Validation Checks Completed
+
+* Terraform deployment completed successfully (39 resources added)
+
+* Application Load Balancer deployed and active
+
+* Target Group reported 2/2 healthy instances
+
+* Auto Scaling Group reached desired capacity of 2 instances
+
+* EC2 instances deployed across two Availability Zones
+
+* Public and private subnet segmentation verified
+
+* Application successfully accessed through the ALB DNS endpoint
+
+* Infrastructure destroyed successfully (39 resources destroyed) to prevent unnecessary AWS costs
+
+### Validation Screenshots
+
+#### Terraform Apply Complete
+
+![Terraform Apply Complete](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/01-terraform-apply-complete.PNG)
+
+#### Load Balancer Active
+
+![Load Balancer Active](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/02-load-balancer-active.PNG)
+
+#### Target Group Healthy
+
+![Target Group Healthy](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/03-target-group-healthy.PNG)
+
+#### Auto Scaling Group
+
+![Auto Scaling Group](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/04-auto-scaling-group.PNG)
+
+#### Multi-AZ EC2 Instances
+
+![Multi-AZ EC2 Instances](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/05-multi-az-ec2-instances.PNG)
+
+#### VPC Subnets
+
+![VPC Subnets](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/06-vpc-subnets.PNG)
+
+#### Browser Validation
+
+![Browser Validation](https://chatgpt.com/g/g-p-6a172c336ab881919a981abfd3c9e79c/c/screenshots/07-browser-validation.PNG)
+
 ## Author
 
 Sola Samuel Ogunleye — AWS Certified Solutions Architect – Associate
 [linkedin.com/in/solagr8](https://www.linkedin.com/in/solagr8)
+
+
